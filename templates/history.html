@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+</head>
+<body>
+
+<h2>Loan History</h2>
+<form method="POST">
+    <input type="text" name="search" placeholder="Search by name..." value="{{ search }}">
+    
+    <select name="filter">
+        <option value="">All</option>
+        <option value="Eligible">Eligible</option>
+        <option value="Not Eligible">Not Eligible</option>
+    </select>
+    <button name="sort" value="income">Sort by Income ⬇</button>
+
+    <button type="submit">Apply</button>
+</form>
+
+<a href="/history">Show All</a>
+<br><br>
+<form method="POST">
+    <input type="hidden" name="sort" value="income">
+    <button type="submit">Sort by Income ⬇</button>
+</form>
+<a href="/export">Download Data 📥</a>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Income</th>
+    <th>Credit</th>
+    <th>Age</th>
+    <th>Loan</th>
+    <th>Result</th>
+    <th>Action</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td>{{ row[4] }}</td>
+    <td>{{ row[5] }}</td>
+    <td>{{ row[6] }}</td>
+    <td>
+        <a href="/delete/{{ row[0] }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Eligibility</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🏦 Loan Eligibility System</h1>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="number" name="income" placeholder="Income" required><br><br>
+    <input type="number" name="credit" placeholder="Credit Score" required><br><br>
+    <input type="number" name="age" placeholder="Age" required>
+    <input type="number" name="loan" placeholder="Loan Amount" required>
+    <button type="submit">Check</button>
+    <button type="reset">Clear</button>
+</form>
+
+<h3 class="result {{ status }}">
+    Hello {{ name }}, {{ result }}
+</h3>
+
+<br>
+
+
+</body>
+</html>

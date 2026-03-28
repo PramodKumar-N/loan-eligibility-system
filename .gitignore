@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+loan.db
+loan_data.csv
